@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PDJ agent output schemas",
+  "$defs": {
+    "prosecutor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "target_type", "generalizes_to_group", "evidence", "severity", "hate_score", "claim", "confidence"],
+      "properties": {
+        "target": { "type": "string" },
+        "target_type": { "enum": ["group_of_people", "individual", "institution_or_authority", "action_or_outcome", "none"] },
+        "generalizes_to_group": { "type": "boolean" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "severity": { "enum": ["none", "low", "medium", "high"] },
+        "hate_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "claim": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "defender": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defense_type", "alternative_interpretation", "evidence", "concedes", "confidence"],
+      "properties": {
+        "defense_type": { "enum": ["outcome_directed_criticism", "specific_accountability", "frustration_without_collective_contempt", "cannot_defend"] },
+        "alternative_interpretation": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "concedes": { "type": "boolean" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "judge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "confidence", "severity", "decision_rule", "checks", "explanation"],
+      "properties": {
+        "label": { "enum": ["hate", "not_hate"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "severity": { "enum": ["none", "low", "medium", "high"] },
+        "decision_rule": { "enum": ["people_contempt", "generalized_or_conceded", "high_confidence", "low_confidence_acquittal"] },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["contempt_targets_people", "generalized_or_conceded", "sufficient_hate_confidence"],
+          "properties": {
+            "contempt_targets_people": { "type": ["boolean", "null"] },
+            "generalized_or_conceded": { "type": ["boolean", "null"] },
+            "sufficient_hate_confidence": { "type": ["boolean", "null"] }
+          }
+        },
+        "explanation": { "type": "string" }
+      }
+    }
+  }
+}
